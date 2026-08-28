@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corais Modas</title>
+    <!-- CSS vinculado -->
+    <link rel="stylesheet" href="/siteCM/css/style.css">
+    <!-- Ícones para o rodapé e setas -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- Cabeçalho / Navegação (Fixo) -->
+    <header class="header">
+        <div class="logo-bar">
+            <h1 class="logo">Corais Modas</h1>
+        </div>
+        <nav class="nav-bar">
+            <div class="nav">
+                <a href="#">MODA PRAIA</a>
+                <a href="#">MODA FITNESS</a>
+                <a href="#">BOLSAS</a>
+                <a href="#">BIJUS</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner Principal (Hero) -->
+    <section class="hero-section container">
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80" alt="Destaque Principal" class="hero-img">
+        </div>
+    </section>
+
+    <!-- Destaques da Semana (Carrossel com Slide Invertido) -->
+    <section class="section container">
+        <h2 class="section-title">Destaques da Semana</h2>
+        <div class="carousel-container" id="destaquesCarousel">
+            <button class="carousel-arrow prev" id="prevBtn"><i class="ph ph-caret-left"></i></button>
+            
+            <div class="carousel-track-container">
+                <div class="carousel-track">
+                    <!-- Grupo 1 -->
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80" alt="Produto 1" draggable="false">
+                        <h3>Subtítulo 1</h3>
+                        <p>Corpo de texto para adicionar mais informações, além do subtítulo.</p>
+                    </div>
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Produto 2" draggable="false">
+                        <h3>Subtítulo 2</h3>
+                        <p>Corpo de texto para explicar melhor o ponto principal.</p>
+                    </div>
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80" alt="Produto 3" draggable="false">
+                        <h3>Subtítulo 3</h3>
+                        <p>Corpo de texto para outras informações que você queira compartilhar.</p>
+                    </div>
+
+                    <!-- Grupo 2 -->
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80" alt="Produto 4" draggable="false">
+                        <h3>Subtítulo 4</h3>
+                        <p>Novo lançamento da coleção de verão disponível em várias cores.</p>
+                    </div>
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80" alt="Produto 5" draggable="false">
+                        <h3>Subtítulo 5</h3>
+                        <p>Peça exclusiva com tecido leve, ideal para dias quentes.</p>
+                    </div>
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=500&q=80" alt="Produto 6" draggable="false">
+                        <h3>Subtítulo 6</h3>
+                        <p>Acessório moderno perfeito para compor o visual praiano.</p>
+                    </div>
+
+                    <!-- Grupo 3 -->
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Produto 7" draggable="false">
+                        <h3>Subtítulo 7</h3>
+                        <p>Modelo com ajuste perfeito e alta resistência ao uso.</p>
+                    </div>
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=80" alt="Produto 8" draggable="false">
+                        <h3>Subtítulo 8</h3>
+                        <p>Edição limitada com estampa artesanal e acabamento premium.</p>
+                    </div>
+                    <div class="card carousel-item">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80" alt="Produto 9" draggable="false">
+                        <h3>Subtítulo 9</h3>
+                        <p>Combinação elegante de estilo e conforto para a temporada.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-arrow next" id="nextBtn"><i class="ph ph-caret-right"></i></button>
+        </div>
+        <div class="carousel-dots" id="destaquesDots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Mais Vendidos (Layout Dividido) -->
+    <section class="section container">
+        <h2 class="section-title">Mais Vendidos</h2>
+        <div class="split-layout">
+            <div class="split-text">
+                <h3>Subtítulo</h3>
+                <p>Corpo de texto para explicar melhor o ponto principal.</p>
+            </div>
+            <div class="split-image">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80" alt="Mais Vendidos">
+            </div>
+        </div>
+        <div class="carousel-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Cabeçalho da Seção (2 Cards) -->
+    <section class="section container">
+        <h2 class="section-title">Cabeçalho da seção</h2>
+        <div class="cards-grid cols-2">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Seção 1">
+                <h3>Subtítulo</h3>
+                <p>Corpo de texto para adicionar mais informações, além do subtítulo.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80" alt="Seção 2">
+                <h3>Subtítulo</h3>
+                <p>Corpo de texto para explicar melhor o ponto principal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section class="section container">
+        <h2 class="section-title">Avaliações</h2>
+        <div class="cards-grid cols-3">
+            <div class="testimonial-card">
+                <h4>"Um elogio imenso"</h4>
+                <div class="user-info">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>Nome</strong>
+                        <span>Subtítulo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <h4>"Um feedback fantástico"</h4>
+                <div class="user-info">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>Nome</strong>
+                        <span>Subtítulo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <h4>"Uma avaliação positiva"</h4>
+                <div class="user-info">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>Nome</strong>
+                        <span>Subtítulo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chamada final com botões -->
+    <section class="cta-section container">
+        <h2 class="section-title">Cabeçalho da seção</h2>
+        <div class="cta-buttons">
+            <button class="btn btn-dark">Botão</button>
+            <button class="btn btn-light">Botão secundário</button>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>Corais Modas</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                    <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                    <a href="#"><i class="ph ph-whatsapp-logo"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>MENSAGEM</h4>
+                    <a href="#">Página</a>
+                    <a href="#">Página</a>
+                    <a href="#">Página</a>
+                </div>
+                <div class="footer-col">
+                    <h4>MENSAGEM</h4>
+                    <a href="#">Página</a>
+                    <a href="#">Página</a>
+                    <a href="#">Página</a>
+                </div>
+                <div class="footer-col">
+                    <h4>MENSAGEM</h4>
+                    <a href="#">Página</a>
+                    <a href="#">Página</a>
+                    <a href="#">Página</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript vinculado -->
+    <script src="/siteCM/js/script.js"></script>
+</body>
+</html>
