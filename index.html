@@ -33,109 +33,185 @@
         </div>
     </section>
 
-    <!-- Destaques da Semana (Carrossel com Slide Invertido) -->
+    <!-- Destaques da Semana -->
     <section class="section container">
         <h2 class="section-title">Destaques da Semana</h2>
-        <div class="carousel-container" id="destaquesCarousel">
-            <button class="carousel-arrow prev" id="prevBtn"><i class="ph ph-caret-left"></i></button>
-            
-            <div class="carousel-track-container">
-                <div class="carousel-track">
-                    <!-- Grupo 1 -->
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80" alt="Produto 1" draggable="false">
+        <div class="destaques-carousel-wrapper" id="destaquesSection">
+            <button class="carousel-arrow prev" id="destaquesPrevBtn"><i class="ph ph-caret-left"></i></button>
+
+            <div class="destaques-track-container">
+                <!-- Grupo / Aba 1 -->
+                <div class="cards-grid cols-3 destaques-tab-content active" data-tab="0">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80" alt="Produto 1">
                         <h3>Subtítulo 1</h3>
                         <p>Corpo de texto para adicionar mais informações, além do subtítulo.</p>
                     </div>
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Produto 2" draggable="false">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Produto 2">
                         <h3>Subtítulo 2</h3>
                         <p>Corpo de texto para explicar melhor o ponto principal.</p>
                     </div>
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80" alt="Produto 3" draggable="false">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80" alt="Produto 3">
                         <h3>Subtítulo 3</h3>
                         <p>Corpo de texto para outras informações que você queira compartilhar.</p>
                     </div>
+                </div>
 
-                    <!-- Grupo 2 -->
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80" alt="Produto 4" draggable="false">
+                <!-- Grupo / Aba 2 -->
+                <div class="cards-grid cols-3 destaques-tab-content" data-tab="1">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80" alt="Produto 4">
                         <h3>Subtítulo 4</h3>
                         <p>Novo lançamento da coleção de verão disponível em várias cores.</p>
                     </div>
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80" alt="Produto 5" draggable="false">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80" alt="Produto 5">
                         <h3>Subtítulo 5</h3>
                         <p>Peça exclusiva com tecido leve, ideal para dias quentes.</p>
                     </div>
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=500&q=80" alt="Produto 6" draggable="false">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=500&q=80" alt="Produto 6">
                         <h3>Subtítulo 6</h3>
                         <p>Acessório moderno perfeito para compor o visual praiano.</p>
                     </div>
+                </div>
 
-                    <!-- Grupo 3 -->
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Produto 7" draggable="false">
+                <!-- Grupo / Aba 3 -->
+                <div class="cards-grid cols-3 destaques-tab-content" data-tab="2">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Produto 7">
                         <h3>Subtítulo 7</h3>
                         <p>Modelo com ajuste perfeito e alta resistência ao uso.</p>
                     </div>
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=80" alt="Produto 8" draggable="false">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=80" alt="Produto 8">
                         <h3>Subtítulo 8</h3>
                         <p>Edição limitada com estampa artesanal e acabamento premium.</p>
                     </div>
-                    <div class="card carousel-item">
-                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80" alt="Produto 9" draggable="false">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80" alt="Produto 9">
                         <h3>Subtítulo 9</h3>
                         <p>Combinação elegante de estilo e conforto para a temporada.</p>
                     </div>
                 </div>
             </div>
 
-            <button class="carousel-arrow next" id="nextBtn"><i class="ph ph-caret-right"></i></button>
+            <button class="carousel-arrow next" id="destaquesNextBtn"><i class="ph ph-caret-right"></i></button>
         </div>
+
         <div class="carousel-dots" id="destaquesDots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
         </div>
     </section>
 
-    <!-- Mais Vendidos (Layout Dividido) -->
+    <!-- Mais Vendidos (Carrossel de 3 Abas com Auto-Play a cada 5s) -->
     <section class="section container">
         <h2 class="section-title">Mais Vendidos</h2>
-        <div class="split-layout">
-            <div class="split-text">
-                <h3>Subtítulo</h3>
-                <p>Corpo de texto para explicar melhor o ponto principal.</p>
+        <div class="split-carousel-wrapper" id="maisVendidosSection">
+            <div class="split-layout-container">
+                <!-- Aba 1 -->
+                <div class="split-layout tab-content active" data-tab="0">
+                    <div class="split-text">
+                        <h3>Câmera Retro Polaroid</h3>
+                        <p>Registre seus melhores momentos do verão com um toque vintage inesquecível e revelação instantânea.</p>
+                    </div>
+                    <div class="split-image">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80" alt="Câmera Polaroid">
+                    </div>
+                </div>
+
+                <!-- Aba 2 -->
+                <div class="split-layout tab-content" data-tab="1">
+                    <div class="split-text">
+                        <h3>Kit Autocuidado & SPA</h3>
+                        <p>Linha exclusiva de hidratantes e aromas suaves para nutrir a pele após um dia ensolarado de praia.</p>
+                    </div>
+                    <div class="split-image">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Kit Autocuidado">
+                    </div>
+                </div>
+
+                <!-- Aba 3 -->
+                <div class="split-layout tab-content" data-tab="2">
+                    <div class="split-text">
+                        <h3>Óculos de Sol Verão</h3>
+                        <p>Design moderno com proteção UV400 completa, pensado para destacar seu visual em qualquer ocasião.</p>
+                    </div>
+                    <div class="split-image">
+                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80" alt="Óculos de Sol">
+                    </div>
+                </div>
             </div>
-            <div class="split-image">
-                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80" alt="Mais Vendidos">
+
+            <div class="carousel-dots" id="maisVendidosDots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
             </div>
-        </div>
-        <div class="carousel-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
         </div>
     </section>
 
-    <!-- Cabeçalho da Seção (2 Cards) -->
+    <!-- Cabeçalho da Seção (2 Cards por Aba - Total de 6 itens em 3 Abas) -->
     <section class="section container">
-        <h2 class="section-title">Cabeçalho da seção</h2>
-        <div class="cards-grid cols-2">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Seção 1">
-                <h3>Subtítulo</h3>
-                <p>Corpo de texto para adicionar mais informações, além do subtítulo.</p>
+        <h2 class="section-title">Ofertas</h2>
+        <div class="grid2-carousel-wrapper" id="grid2Section">
+            <button class="carousel-arrow prev" id="grid2PrevBtn"><i class="ph ph-caret-left"></i></button>
+
+            <div class="grid2-track-container">
+                <!-- Aba 1 -->
+                <div class="cards-grid cols-2 grid2-tab-content active" data-tab="0">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Vinhos e Celebração">
+                        <h3>Subtítulo 1</h3>
+                        <p>Corpo de texto para adicionar mais informações, além do subtítulo.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80" alt="Temperos e Culinária">
+                        <h3>Subtítulo 2</h3>
+                        <p>Corpo de texto para explicar melhor o ponto principal.</p>
+                    </div>
+                </div>
+
+                <!-- Aba 2 -->
+                <div class="cards-grid cols-2 grid2-tab-content" data-tab="1">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Praia e Lazer">
+                        <h3>Subtítulo 3</h3>
+                        <p>Aproveite os melhores momentos com peças leves e confortáveis.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80" alt="Acessórios Especiais">
+                        <h3>Subtítulo 4</h3>
+                        <p>Detalhes únicos selecionados especialmente para compor seu estilo.</p>
+                    </div>
+                </div>
+
+                <!-- Aba 3 -->
+                <div class="cards-grid cols-2 grid2-tab-content" data-tab="2">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Tendências da Estação">
+                        <h3>Subtítulo 5</h3>
+                        <p>Confira o que há de mais recente na nossa coleção exclusiva.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80" alt="Moda e Estilo">
+                        <h3>Subtítulo 6</h3>
+                        <p>Combinações perfeitas desenvolvidas para o seu dia a dia.</p>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80" alt="Seção 2">
-                <h3>Subtítulo</h3>
-                <p>Corpo de texto para explicar melhor o ponto principal.</p>
-            </div>
+
+            <button class="carousel-arrow next" id="grid2NextBtn"><i class="ph ph-caret-right"></i></button>
+        </div>
+
+        <div class="carousel-dots" id="grid2Dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
         </div>
     </section>
 
@@ -176,14 +252,15 @@
         </div>
     </section>
 
-    <!-- Chamada final com botões -->
-    <section class="cta-section container">
-        <h2 class="section-title">Cabeçalho da seção</h2>
-        <div class="cta-buttons">
-            <button class="btn btn-dark">Botão</button>
-            <button class="btn btn-light">Botão secundário</button>
-        </div>
-    </section>
+    <!-- Chamada final / Sobre (CTA) -->
+<section class="cta-section container">
+    <h2 class="section-title">Sobre</h2>
+    <div class="cta-buttons">
+        <a href="pages/about.html" class="btn-link">
+            <button class="btn btn-light">Saiba Mais</button>
+        </a>
+    </div>
+</section>
 
     <!-- Rodapé -->
     <footer class="footer">
@@ -192,7 +269,6 @@
                 <h3>Corais Modas</h3>
                 <div class="social-icons">
                     <a href="#"><i class="ph ph-instagram-logo"></i></a>
-                    <a href="#"><i class="ph ph-facebook-logo"></i></a>
                     <a href="#"><i class="ph ph-whatsapp-logo"></i></a>
                 </div>
             </div>

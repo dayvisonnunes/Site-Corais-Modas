@@ -145,58 +145,124 @@ body {
 }
 
 /* ==========================================================================
-   Carrossel com Animação Direcional Solicitada
+   Destaques da Semana & Cabeçalho da Seção (Estrutura de Carrossel)
    ========================================================================== */
-.carousel-container {
+.destaques-carousel-wrapper,
+.grid2-carousel-wrapper {
     position: relative;
-    display: flex;
-    align-items: center;
 }
 
-.carousel-track-container {
+.destaques-track-container,
+.grid2-track-container {
+    position: relative;
     overflow: hidden;
     width: 100%;
+    min-height: 320px;
 }
 
-.carousel-track {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    cursor: grab;
-    user-select: none;
-    scroll-snap-type: x mandatory;
-    transform: translateX(0);
-    opacity: 1;
-    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* Ao clicar na seta da DIREITA (avançar), move para a DIREITA */
-.carousel-track.slide-to-right {
-    transform: translateX(40px);
-}
-
-/* Ao clicar na seta da ESQUERDA (voltar), move para a ESQUERDA */
-.carousel-track.slide-to-left {
-    transform: translateX(-40px);
-}
-
-.carousel-track.grabbing {
-    cursor: grabbing;
-    scroll-behavior: auto;
-    scroll-snap-type: none;
-}
-
-.carousel-track::-webkit-scrollbar {
+.destaques-tab-content,
+.grid2-tab-content {
     display: none;
+    width: 100%;
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.carousel-item {
-    flex: 0 0 calc((100% - 40px) / 3);
-    min-width: 250px;
-    scroll-snap-align: start;
+.destaques-tab-content.active,
+.grid2-tab-content.active {
+    display: grid;
+}
+
+/* ==========================================================================
+   Mais Vendidos (Split Layout)
+   ========================================================================== */
+.split-carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.split-layout-container {
+    position: relative;
+    min-height: 320px;
+}
+
+.split-layout.tab-content {
+    display: none;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.split-layout.tab-content.active {
+    display: grid;
+}
+
+.split-text {
+    padding-top: 10px;
+}
+
+.split-text h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.split-text p {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+.split-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+/* ==========================================================================
+   Animações de Transição Compartilhadas
+   ========================================================================== */
+.slide-out-right {
+    transform: translateX(30px);
+    opacity: 0;
+}
+
+.slide-out-left {
+    transform: translateX(-30px);
+    opacity: 0;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.3s forwards;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.3s forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
 
 /* Setas de Navegação */
@@ -271,43 +337,6 @@ body {
 .dot.active {
     background-color: #555555;
     transform: scale(1.15);
-}
-
-/* ==========================================================================
-   Mais Vendidos (Split Layout)
-   ========================================================================== */
-.split-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    align-items: flex-start;
-}
-
-.split-text {
-    padding-top: 10px;
-}
-
-.split-text h3 {
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 6px;
-}
-
-.split-text p {
-    font-size: 12px;
-    color: #666666;
-}
-
-.split-image img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 8px;
-    transition: transform 0.3s ease;
-}
-
-.split-image img:hover {
-    transform: scale(1.01);
 }
 
 /* ==========================================================================
@@ -478,11 +507,7 @@ body {
         padding-top: 160px;
     }
 
-    .carousel-item {
-        flex: 0 0 100%;
-    }
-
-    .cols-3, .cols-2, .split-layout {
+    .cols-3, .cols-2, .split-layout.tab-content, .destaques-tab-content, .grid2-tab-content {
         grid-template-columns: 1fr;
     }
     
@@ -500,4 +525,171 @@ body {
     .carousel-arrow {
         display: none;
     }
+}
+/* ==========================================================================
+   Estilos Específicos da Página Sobre (about.html)
+   ========================================================================== */
+.about-container {
+    padding-top: 20px;
+    padding-bottom: 60px;
+}
+
+/* Layout em Grid (Texto na Esquerda, Imagem na Direita) */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 50px;
+    align-items: start;
+    margin-bottom: 60px;
+}
+
+.about-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #000000;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.about-subtitle {
+    font-size: 14px;
+    color: #888888;
+    margin-bottom: 24px;
+}
+
+.about-paragraph {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333333;
+    margin-bottom: 18px;
+}
+
+.about-paragraph.highlight {
+    font-weight: 700;
+    color: #111111;
+}
+
+/* Imagem de perfil */
+.about-image-wrapper {
+    width: 100%;
+}
+
+.about-img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Formulário de Contato */
+.contact-section {
+    max-width: 520px;
+    margin-bottom: 60px;
+}
+
+.contact-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #111111;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    font-size: 12px;
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaaaaa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #000000;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Botão Enviar */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+    background-color: #222222;
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 850px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-img {
+        height: 380px;
+    }
+
+    .contact-section {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+.btn-link {
+    text-decoration: none;
+    display: inline-block;
 }

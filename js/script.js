@@ -1,124 +1,144 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Lógica do Carrossel (Animação Invertida)
-    const track = document.querySelector('.carousel-track');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const dotsContainer = document.getElementById('destaquesDots');
+    // =========================================================================
+    // Função Auxiliar Genérica de Transição por Abas (Slider Manual)
+    // =========================================================================
+    const createTabSlider = (tabsSelector, dotsSelector, prevBtnId, nextBtnId) => {
+        const tabs = document.querySelectorAll(tabsSelector);
+        const dots = document.querySelectorAll(dotsSelector);
+        const prevBtn = document.getElementById(prevBtnId);
+        const nextBtn = document.getElementById(nextBtnId);
 
-    if (track && prevBtn && nextBtn) {
-        const dots = dotsContainer ? dotsContainer.querySelectorAll('.dot') : [];
-        let currentPage = 0;
-        const totalPages = 3;
+        let currentTab = 0;
+        const totalTabs = tabs.length;
         let isAnimating = false;
 
-        const goToPage = (targetPage) => {
-            if (isAnimating) return;
-
-            let newPage = targetPage;
-            if (targetPage >= totalPages) newPage = 0;
-            if (targetPage < 0) newPage = totalPages - 1;
-
-            if (newPage === currentPage) return;
-
+        const switchTab = (targetTab) => {
+            if (isAnimating || targetTab === currentTab) return;
             isAnimating = true;
 
-            // Direita (avançar): Anima deslizando para a DIREITA (slide-to-right)
-            // Esquerda (voltar): Anima deslizando para a ESQUERDA (slide-to-left)
-            const directionClass = targetPage > currentPage ? 'slide-to-right' : 'slide-to-left';
+            const currentElement = tabs[currentTab];
+            let nextTab = targetTab;
+
+            if (nextTab >= totalTabs) nextTab = 0;
+            if (nextTab < 0) nextTab = totalTabs - 1;
+
+            const nextElement = tabs[nextTab];
+            const isNext = targetTab > currentTab || (currentTab === totalTabs - 1 && targetTab === 0);
 
             setTimeout(() => {
-                track.classList.add(directionClass);
+                currentElement.classList.add(isNext ? 'slide-out-right' : 'slide-out-left');
 
                 setTimeout(() => {
-                    const containerWidth = track.clientWidth + 20;
-
-                    track.style.scrollBehavior = 'auto';
-                    track.scrollLeft = newPage * containerWidth;
-                    track.style.scrollBehavior = 'smooth';
-
-                    currentPage = newPage;
-                    updateDots();
+                    currentElement.classList.remove('active', 'slide-out-right', 'slide-out-left');
+                    nextElement.classList.add('active', isNext ? 'slide-in-right' : 'slide-in-left');
 
                     setTimeout(() => {
-                        track.classList.remove(directionClass);
+                        nextElement.classList.remove('slide-in-right', 'slide-in-left');
+                        currentTab = nextTab;
+                        updateDots();
                         isAnimating = false;
-                    }, 200);
+                    }, 300);
                 }, 200);
-            }, 150); // Delay mantido em 150ms
+            }, 150);
         };
 
         const updateDots = () => {
             dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentPage);
+                dot.classList.toggle('active', index === currentTab);
             });
         };
 
-        // Cliques nas Setas
-        nextBtn.addEventListener('click', () => {
-            goToPage(currentPage + 1);
-        });
+        if (nextBtn && prevBtn) {
+            nextBtn.addEventListener('click', () => switchTab(currentTab + 1));
+            prevBtn.addEventListener('click', () => switchTab(currentTab - 1));
+        }
 
-        prevBtn.addEventListener('click', () => {
-            goToPage(currentPage - 1);
-        });
-
-        // Cliques nos Dots
         dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                goToPage(index);
-            });
+            dot.addEventListener('click', () => switchTab(index));
         });
+    };
 
-        // Arrastar com Mouse e Touch
-        let isDown = false;
-        let startX;
-        let scrollStart;
+    // 1. Instância para "Destaques da Semana"
+    createTabSlider(
+        '#destaquesSection .destaques-tab-content',
+        '#destaquesDots .dot',
+        'destaquesPrevBtn',
+        'destaquesNextBtn'
+    );
 
-        track.addEventListener('mousedown', (e) => {
-            if (isAnimating) return;
-            isDown = true;
-            track.classList.add('grabbing');
-            startX = e.pageX;
-            scrollStart = track.scrollLeft;
+    // 2. Instância para "Cabeçalho da Seção" (Grid de 2 Colunas / 6 Itens)
+    createTabSlider(
+        '#grid2Section .grid2-tab-content',
+        '#grid2Dots .dot',
+        'grid2PrevBtn',
+        'grid2NextBtn'
+    );
+
+    // =========================================================================
+    // 3. Lógica do Carrossel "Mais Vendidos" (3 Abas + Auto-Play a cada 5s)
+    // =========================================================================
+    const tabs = document.querySelectorAll('#maisVendidosSection .tab-content');
+    const mvDots = document.querySelectorAll('#maisVendidosDots .dot');
+    let currentTab = 0;
+    const totalTabs = tabs.length;
+    let isTabAnimating = false;
+    let autoPlayInterval = null;
+
+    const switchTab = (targetTab) => {
+        if (isTabAnimating || targetTab === currentTab) return;
+        isTabAnimating = true;
+
+        const currentElement = tabs[currentTab];
+        let nextTab = targetTab;
+
+        if (nextTab >= totalTabs) nextTab = 0;
+        if (nextTab < 0) nextTab = totalTabs - 1;
+
+        const nextElement = tabs[nextTab];
+        const isNext = targetTab > currentTab || (currentTab === totalTabs - 1 && targetTab === 0);
+
+        setTimeout(() => {
+            currentElement.classList.add(isNext ? 'slide-out-right' : 'slide-out-left');
+
+            setTimeout(() => {
+                currentElement.classList.remove('active', 'slide-out-right', 'slide-out-left');
+                nextElement.classList.add('active', isNext ? 'slide-in-right' : 'slide-in-left');
+
+                setTimeout(() => {
+                    nextElement.classList.remove('slide-in-right', 'slide-in-left');
+                    currentTab = nextTab;
+                    updateMvDots();
+                    isTabAnimating = false;
+                }, 300);
+            }, 200);
+        }, 150);
+    };
+
+    const updateMvDots = () => {
+        mvDots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentTab);
         });
+    };
 
-        track.addEventListener('mouseleave', () => {
-            if (isDown) endDrag();
-        });
-
-        track.addEventListener('mouseup', () => {
-            if (isDown) endDrag();
-        });
-
-        const endDrag = () => {
-            isDown = false;
-            track.classList.remove('grabbing');
-
-            const containerWidth = track.clientWidth + 20;
-            const nearestPage = Math.round(track.scrollLeft / containerWidth);
-
-            if (nearestPage !== currentPage) {
-                goToPage(nearestPage);
-            }
-        };
-
-        track.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const walk = (e.pageX - startX) * 1.2;
-            track.scrollLeft = scrollStart - walk;
-        });
-    }
-
-    // Interatividade dos Dots nas outras seções
-    const genericDotGroups = document.querySelectorAll('.carousel-dots:not(#destaquesDots)');
-    genericDotGroups.forEach(group => {
-        const dots = group.querySelectorAll('.dot');
-        dots.forEach(dot => {
-            dot.addEventListener('click', () => {
-                dots.forEach(d => d.classList.remove('active'));
-                dot.classList.add('active');
-            });
+    mvDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            resetAutoPlay();
+            switchTab(index);
         });
     });
+
+    const startAutoPlay = () => {
+        autoPlayInterval = setInterval(() => {
+            switchTab(currentTab + 1);
+        }, 5000);
+    };
+
+    const resetAutoPlay = () => {
+        clearInterval(autoPlayInterval);
+        startAutoPlay();
+    };
+
+    if (tabs.length > 0) {
+        startAutoPlay();
+    }
 });
