@@ -309,20 +309,27 @@ body {
     right: -18px;
 }
 
-/* Dots Indicadores */
+/* Container das bolinhas indicadores */
 .carousel-dots {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 8px;
     margin-top: 25px;
+    padding: 6px 0; /* Espaço para a bolinha crescer sem cortar */
+    position: relative;
+    z-index: 5;
 }
 
+/* As bolinhas */
 .dot {
     width: 8px;
     height: 8px;
     background-color: #d1d1d1;
     border-radius: 50%;
     cursor: pointer;
+    display: inline-block;
+    box-sizing: border-box;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -526,6 +533,91 @@ body {
         display: none;
     }
 }
+/* Posicionamento do ícone de e-mail no topo (Cabeçalho) */
+.logo-bar {
+    position: relative;
+    background-color: #d8d8d8;
+    padding: 25px 20px 20px;
+    text-align: center;
+}
+
+.header-email-icon {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #111111;
+    font-size: 22px;
+    text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.header-email-icon:hover {
+    transform: translateY(-50%) scale(1.15);
+    color: #555555;
+}
+/* ==========================================================================
+   Header Auth (Login / Cadastrar)
+   ========================================================================== */
+.logo-bar {
+    position: relative;
+    background-color: #d8d8d8;
+    padding: 25px 20px 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-auth {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-auth a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #111111;
+    transition: color 0.2s ease;
+}
+
+.header-auth a:hover {
+    color: #555555;
+}
+
+/* Linha separadora vertical */
+.auth-divider {
+    width: 1px;
+    height: 16px;
+    background-color: #777777;
+    display: inline-block;
+}
+
+/* Ajuste no ícone de email se mantido no header */
+.header-email-icon {
+    position: absolute;
+    right: 170px; /* Deslocado para a esquerda dos botões de login */
+    top: 50%;
+    transform: translateY(-50%);
+    color: #111111;
+    font-size: 20px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+/*index1*/
+
+
+
+
+
+
 /* ==========================================================================
    Estilos Específicos da Página Sobre (about.html)
    ========================================================================== */
@@ -693,3 +785,112 @@ body {
     text-decoration: none;
     display: inline-block;
 }
+
+/*about1*/
+/* ==========================================================================
+   Páginas de Autenticação (Login e Cadastro)
+   ========================================================================== */
+.auth-container {
+    padding-top: 40px;
+    padding-bottom: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 36px 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.auth-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.auth-subtitle {
+    font-size: 12px;
+    color: #666666;
+    text-align: center;
+    margin-bottom: 28px;
+    line-height: 1.4;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.label-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forgot-link {
+    font-size: 11px;
+    color: #666666;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.btn-auth {
+    width: 100%;
+    padding: 12px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-auth:hover {
+    background-color: #222222;
+}
+
+.btn-auth:active {
+    transform: scale(0.98);
+}
+
+.auth-footer-text {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: #666666;
+}
+
+.auth-footer-text a {
+    color: #000000;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* Marcação de link ativo no header-auth */
+.header-auth a.active-auth {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/*lgre*/

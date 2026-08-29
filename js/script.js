@@ -142,3 +142,167 @@ document.addEventListener('DOMContentLoaded', () => {
         startAutoPlay();
     }
 });
+
+/*about1*/
+// =========================================================================
+// Validação de Login e Cadastro
+// =========================================================================
+const loginForm = document.getElementById('loginForm');
+if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const pass = document.getElementById('loginPassword').value;
+
+        if (email && pass) {
+            alert(`Login realizado com sucesso!\nBem-vindo(a), ${email}`);
+            // Exemplo de redirecionamento após o login:
+            // window.location.href = '../index.html';
+        }
+    });
+}
+
+const registerForm = document.getElementById('registerForm');
+if (registerForm) {
+    registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pass = document.getElementById('regPassword').value;
+        const confirmPass = document.getElementById('regConfirmPassword').value;
+
+        if (pass !== confirmPass) {
+            alert('As senhas não coincidem. Por favor, tente novamente.');
+            return;
+        }
+
+        const nome = document.getElementById('regNome').value;
+        alert(`Cadastro realizado com sucesso!\nSeja bem-vindo(a), ${nome}!`);
+        // Exemplo de redirecionamento após o cadastro:
+        // window.location.href = 'login.html';
+    });
+}
+
+// Insira aqui a URL da sua implantação do Apps Script (terminada em /exec)
+const API_URL = "https://script.google.com/macros/s/AKfycbybcLXMnXkbJvAEklR5olz3BQUyF8HGyIqSjUnbd3lGB7GDxBHR2iD-o6eRbJ2-YhZU/exec";
+
+// Função para gerar o Hash SHA-256 com Salt
+async function hashPassword(password) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password + "CoraisModasSalt2026");
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // =========================================================================
+    // 1. Cadastro Seguro
+    // =========================================================================
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nome = document.getElementById('regNome').value;
+            const sobrenome = document.getElementById('regSobrenome').value;
+            const email = document.getElementById('regEmail').value;
+            const senha = document.getElementById('regPassword').value;
+            const confirmSenha = document.getElementById('regConfirmPassword').value;
+            const submitBtn = registerForm.querySelector('button[type="submit"]');
+
+            if (senha !== confirmSenha) {
+                alert('As senhas não coincidem. Por favor, tente novamente.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Cadastrando...";
+
+            try {
+                const passwordHash = await hashPassword(senha);
+
+                const payload = {
+                    action: 'register',
+                    nome: nome,
+                    sobrenome: sobrenome,
+                    email: email,
+                    passwordHash: passwordHash
+                };
+
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const textData = await response.text();
+                const result = JSON.parse(textData);
+
+                if (result.status === 'success') {
+                    alert(result.message);
+                    window.location.href = 'login.html';
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Erro no cadastro:', error);
+                alert('Ocorreu um erro ao conectar com o servidor. Tente novamente.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Cadastrar";
+            }
+        });
+    }
+
+    // =========================================================================
+    // 2. Login Seguro
+    // =========================================================================
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const senha = document.getElementById('loginPassword').value;
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Verificando...";
+
+            try {
+                const passwordHash = await hashPassword(senha);
+
+                const payload = {
+                    action: 'login',
+                    email: email,
+                    passwordHash: passwordHash
+                };
+
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                // Converte a resposta primeiro para texto para evitar a falha do JSON
+                const textData = await response.text();
+                const result = JSON.parse(textData);
+
+                if (result.status === 'success') {
+                    alert(`Bem-vindo(a) de volta, ${result.nome}!`);
+                    window.location.href = '../index.html';
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Erro no login:', error);
+                alert('Ocorreu um erro ao validar o login. Tente novamente.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Entrar";
+            }
+        });
+    }
+
+});
+/*lgre*/

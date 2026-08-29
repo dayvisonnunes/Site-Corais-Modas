@@ -4,43 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Corais Modas</title>
-    <!-- CSS vinculado -->
     <link rel="stylesheet" href="css/style.css">
-    <!-- Ícones para o rodapé e setas -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
 
-    <!-- Cabeçalho / Navegação (Fixo) -->
     <header class="header">
-        <div class="logo-bar">
-            <h1 class="logo">Corais Modas</h1>
-        </div>
-        <nav class="nav-bar">
-            <div class="nav">
-                <a href="#">MODA PRAIA</a>
-                <a href="#">MODA FITNESS</a>
-                <a href="#">BOLSAS</a>
-                <a href="#">BIJUS</a>
-            </div>
-        </nav>
-    </header>
+    <div class="logo-bar">
+        <h1 class="logo">Corais Modas</h1>
 
-    <!-- Banner Principal (Hero) -->
+        <!-- Área de Autenticação (Login / Cadastrar) -->
+        <div class="header-auth">
+            <a href="pages/login.html">Login</a>
+            <span class="auth-divider"></span>
+        <a href="pages/register.html">Cadastrar</a>
+</div>
+    </div>
+    
+    <nav class="nav-bar">
+        <div class="nav">
+            <a href="index.html">INÍCIO</a>
+            <a href="#">MODA PRAIA</a>
+            <a href="#">MODA FITNESS</a>
+            <a href="#">BOLSAS</a>
+            <a href="#">BIJUS</a>
+        </div>
+    </nav>
+</header>
+
     <section class="hero-section container">
         <div class="hero-image-wrapper">
             <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80" alt="Destaque Principal" class="hero-img">
         </div>
     </section>
 
-    <!-- Destaques da Semana -->
     <section class="section container">
         <h2 class="section-title">Destaques da Semana</h2>
         <div class="destaques-carousel-wrapper" id="destaquesSection">
             <button class="carousel-arrow prev" id="destaquesPrevBtn"><i class="ph ph-caret-left"></i></button>
 
             <div class="destaques-track-container">
-                <!-- Grupo / Aba 1 -->
                 <div class="cards-grid cols-3 destaques-tab-content active" data-tab="0">
                     <div class="card">
                         <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80" alt="Produto 1">
@@ -59,7 +62,6 @@
                     </div>
                 </div>
 
-                <!-- Grupo / Aba 2 -->
                 <div class="cards-grid cols-3 destaques-tab-content" data-tab="1">
                     <div class="card">
                         <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80" alt="Produto 4">
@@ -78,7 +80,6 @@
                     </div>
                 </div>
 
-                <!-- Grupo / Aba 3 -->
                 <div class="cards-grid cols-3 destaques-tab-content" data-tab="2">
                     <div class="card">
                         <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Produto 7">
@@ -108,12 +109,10 @@
         </div>
     </section>
 
-    <!-- Mais Vendidos (Carrossel de 3 Abas com Auto-Play a cada 5s) -->
     <section class="section container">
         <h2 class="section-title">Mais Vendidos</h2>
         <div class="split-carousel-wrapper" id="maisVendidosSection">
             <div class="split-layout-container">
-                <!-- Aba 1 -->
                 <div class="split-layout tab-content active" data-tab="0">
                     <div class="split-text">
                         <h3>Câmera Retro Polaroid</h3>
@@ -124,7 +123,6 @@
                     </div>
                 </div>
 
-                <!-- Aba 2 -->
                 <div class="split-layout tab-content" data-tab="1">
                     <div class="split-text">
                         <h3>Kit Autocuidado & SPA</h3>
@@ -135,7 +133,6 @@
                     </div>
                 </div>
 
-                <!-- Aba 3 -->
                 <div class="split-layout tab-content" data-tab="2">
                     <div class="split-text">
                         <h3>Óculos de Sol Verão</h3>
@@ -155,14 +152,12 @@
         </div>
     </section>
 
-    <!-- Cabeçalho da Seção (2 Cards por Aba - Total de 6 itens em 3 Abas) -->
     <section class="section container">
-        <h2 class="section-title">Ofertas</h2>
+        <h2 class="section-title">Cabeçalho da seção</h2>
         <div class="grid2-carousel-wrapper" id="grid2Section">
             <button class="carousel-arrow prev" id="grid2PrevBtn"><i class="ph ph-caret-left"></i></button>
 
             <div class="grid2-track-container">
-                <!-- Aba 1 -->
                 <div class="cards-grid cols-2 grid2-tab-content active" data-tab="0">
                     <div class="card">
                         <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Vinhos e Celebração">
@@ -176,7 +171,6 @@
                     </div>
                 </div>
 
-                <!-- Aba 2 -->
                 <div class="cards-grid cols-2 grid2-tab-content" data-tab="1">
                     <div class="card">
                         <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Praia e Lazer">
@@ -190,7 +184,6 @@
                     </div>
                 </div>
 
-                <!-- Aba 3 -->
                 <div class="cards-grid cols-2 grid2-tab-content" data-tab="2">
                     <div class="card">
                         <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Tendências da Estação">
@@ -215,7 +208,6 @@
         </div>
     </section>
 
-    <!-- Avaliações -->
     <section class="section container">
         <h2 class="section-title">Avaliações</h2>
         <div class="cards-grid cols-3">
@@ -252,24 +244,16 @@
         </div>
     </section>
 
-    <!-- Chamada final / Sobre (CTA) -->
-<section class="cta-section container">
-    <h2 class="section-title">Sobre</h2>
-    <div class="cta-buttons">
-        <a href="pages/about.html" class="btn-link">
-            <button class="btn btn-light">Saiba Mais</button>
-        </a>
-    </div>
-</section>
-
-    <!-- Rodapé -->
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-brand">
                 <h3>Corais Modas</h3>
                 <div class="social-icons">
-                    <a href="#"><i class="ph ph-instagram-logo"></i></a>
-                    <a href="#"><i class="ph ph-whatsapp-logo"></i></a>
+                    <a href="https://www.instagram.com/lojacoraismodapraia_/" target="_blank" rel="noopener noreferrer"><i class="ph ph-instagram-logo"></i></a>
+                    <a href="https://api.whatsapp.com/send/?phone=5581985166780&text=Ol%C3%A1%21&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo"></i></a>
+                    <a href="pages/about.html" title="Envie um e-mail / Fale conosco">
+                        <i class="ph ph-envelope-simple"></i>
+                    </a>
                 </div>
             </div>
             <div class="footer-links">
@@ -295,7 +279,6 @@
         </div>
     </footer>
 
-    <!-- JavaScript vinculado -->
     <script src="js/script.js"></script>
 </body>
 </html>
