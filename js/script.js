@@ -1,4 +1,70 @@
 document.addEventListener('DOMContentLoaded', () => {
+
+    // ==========================================================================
+    // Carrossel Simples de Destaques (3 Abas)
+    // ==========================================================================
+    function initDestaquesCarousel() {
+        const tabs = document.querySelectorAll('.destaques-tab-content');
+        const dots = document.querySelectorAll('#destaquesDots .dot');
+        const prevBtn = document.getElementById('destaquesPrevBtn');
+        const nextBtn = document.getElementById('destaquesNextBtn');
+
+        if (!tabs.length) return; // Só roda se a seção existir na página
+
+        let currentIndex = 0;
+
+        function showTab(index) {
+            // Lógica de loop contínuo (vai para o último se clicar voltar no primeiro)
+            if (index < 0) {
+                index = tabs.length - 1;
+            } else if (index >= tabs.length) {
+                index = 0;
+            }
+
+            currentIndex = index;
+
+            // Ativa apenas a aba correspondente e esconde as outras
+            tabs.forEach((tab, i) => {
+                if (i === currentIndex) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // Atualiza a bolinha ativa
+            if (dots.length) {
+                dots.forEach((dot, i) => {
+                    if (i === currentIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Cliques nas setas
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => showTab(currentIndex - 1));
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => showTab(currentIndex + 1));
+        }
+
+        // Cliques nas bolinhas (dots)
+        if (dots.length) {
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => showTab(index));
+            });
+        }
+    }
+
+    // Inicializa o carrossel quando a página carrega
+    document.addEventListener('DOMContentLoaded', () => {
+        initDestaquesCarousel();
+    });
+
     // =========================================================================
     // Função Auxiliar Genérica de Transição por Abas (Slider Manual)
     // =========================================================================
@@ -303,6 +369,190 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // =========================================================================
+    // Sistema Completo de Carrinho de Compras (LocalStorage)
+    // =========================================================================
+    const cartOpenBtn = document.getElementById('cartOpenBtn');
+    const cartCloseBtn = document.getElementById('cartCloseBtn');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartOffcanvas = document.getElementById('cartOffcanvas');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotalValue = document.getElementById('cartTotalValue');
+    const addToCartBtn = document.querySelector('.btn-add-cart');
+    const sizeButtons = document.querySelectorAll('.size-btn');
+
+    // Inicializa a lista de itens pegando do LocalStorage
+    let cart = JSON.parse(localStorage.getItem('corais_cart')) || [];
+
+    // Garante que itens antigos do cache tenham a propriedade "quantity"
+    cart = cart.map(item => ({ ...item, quantity: item.quantity || 1 }));
+
+    function toggleCart() {
+        if (cartOverlay) cartOverlay.classList.toggle('active');
+        if (cartOffcanvas) cartOffcanvas.classList.toggle('active');
+    }
+
+    if (cartOpenBtn) cartOpenBtn.addEventListener('click', toggleCart);
+    if (cartCloseBtn) cartCloseBtn.addEventListener('click', toggleCart);
+    if (cartOverlay) cartOverlay.addEventListener('click', toggleCart);
+
+    if (sizeButtons.length > 0) {
+        sizeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                sizeButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+    }
+
+    function updateCartUI() {
+        // 1. Salva e atualiza contadores gerais
+        localStorage.setItem('corais_cart', JSON.stringify(cart));
+        const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+        if (cartCount) cartCount.innerText = totalItems;
+
+        let total = 0;
+
+        // 2. Atualiza o Carrinho Lateral (Offcanvas)
+        if (cartItemsContainer) {
+            cartItemsContainer.innerHTML = '';
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#666; margin-top: 20px;">Seu carrinho está vazio.</p>';
+            }
+        }
+
+        // 3. Atualiza a Página Dedicada de Carrinho (carrinho.html)
+        const cartPageItems = document.getElementById('cartPageItems');
+        const cartPageSubtotal = document.getElementById('cartPageSubtotal');
+        const cartPageTotal = document.getElementById('cartPageTotal');
+
+        if (cartPageItems) {
+            cartPageItems.innerHTML = '';
+            if (cart.length === 0) {
+                cartPageItems.innerHTML = '<p style="padding: 40px 0; color: #666; font-size: 18px;">Você ainda não adicionou nenhum produto.</p>';
+            }
+        }
+
+        // 4. Monta os Itens e calcula valores
+        cart.forEach((item, index) => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+
+            const precoFormatado = subtotal.toFixed(2).replace('.', ',');
+
+            // Constrói HTML para a Aba Lateral (Se existir na página)
+            if (cartItemsContainer && cart.length > 0) {
+                cartItemsContainer.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Tam: ${item.size}</p>
+                            <div class="cart-quantity-controls">
+                                <button onclick="changeQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="changeQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="cart-item-price-actions">
+                            <div class="cart-item-price">R$ ${precoFormatado}</div>
+                            <button class="cart-item-remove" onclick="removeFromCart(${index})">Remover</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Constrói HTML para a Página Completa (Se estiver na página carrinho.html)
+            if (cartPageItems && cart.length > 0) {
+                cartPageItems.innerHTML += `
+                    <div class="cart-page-item">
+                        <div class="cart-page-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Tamanho: ${item.size}</p>
+                            <button class="cart-page-item-remove" onclick="removeFromCart(${index})">Remover item</button>
+                        </div>
+                        
+                        <div class="cart-quantity-controls">
+                            <button onclick="changeQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity(${index}, 1)">+</button>
+                        </div>
+
+                        <div class="cart-page-item-price" style="font-weight: bold; font-size: 18px;">
+                            R$ ${precoFormatado}
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        // 5. Atualiza os totais nas telas
+        const totalFormatado = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+        if (cartTotalValue) cartTotalValue.innerText = totalFormatado; // Total do offcanvas
+
+        if (cartPageSubtotal && cartPageTotal) {
+            cartPageSubtotal.innerText = totalFormatado; // Subtotal da página inteira
+            cartPageTotal.innerText = totalFormatado; // Total da página inteira
+        }
+    }
+
+    // Função para alterar a quantidade (+ ou -)
+    window.changeQuantity = function (index, delta) {
+        if (cart[index]) {
+            cart[index].quantity += delta;
+
+            // Se a quantidade chegar a zero, remove o item do carrinho
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                updateCartUI();
+            }
+        }
+    };
+
+    window.removeFromCart = function (index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    };
+
+    if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', () => {
+            const selectedSizeBtn = document.querySelector('.size-btn.active');
+
+            if (selectedSizeBtn) {
+                const tamanhoEscolhido = selectedSizeBtn.innerText;
+                const nomeProduto = document.querySelector('.product-title').innerText;
+                const precoTexto = document.querySelector('.product-price').innerText.replace('R$', '').replace(',', '.').trim();
+                const precoCalculado = parseFloat(precoTexto);
+
+                // Verifica se o item JÁ EXISTE no carrinho com o mesmo tamanho
+                const itemExistenteIndex = cart.findIndex(item => item.name === nomeProduto && item.size === tamanhoEscolhido);
+
+                if (itemExistenteIndex > -1) {
+                    // Se existir, apenas aumenta a quantidade em 1
+                    cart[itemExistenteIndex].quantity += 1;
+                } else {
+                    // Se não existir, cria um novo item com quantity = 1
+                    cart.push({
+                        name: nomeProduto,
+                        size: tamanhoEscolhido,
+                        price: precoCalculado,
+                        quantity: 1
+                    });
+                }
+
+                updateCartUI();
+                toggleCart(); // Abre o carrinho
+            } else {
+                alert('Por favor, selecione um tamanho antes de adicionar ao carrinho.');
+            }
+        });
+    }
+
+    // Renderiza a primeira vez
+    updateCartUI();
 
 });
 /*lgre*/
